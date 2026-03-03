@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Der Wandel  -   | Villa Gral. Belgrano</title>
+  <meta name="description" content="Der Wandel es un complejo de cabañas ubicado en Villa General Belgrano, rodeado de naturaleza y con vistas a las sierras. Ofrece un entorno tranquilo ideal para el descanso, combinando comodidad, privacidad y contacto directo con el paisaje serrano.
+
+Cada detalle está pensado para brindar una estadía confortable, invitando a desconectarse de la rutina y disfrutar de una experiencia de relax en un ambiente natural.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #85927d;
+      --secondary: #16213e;
+      --accent: #0f3460;
+      --cta: #4f6d58;
+      --cta-text: #ffffff;
+      --bg: #ffffff;
+      --bg-alt: #f8f9fa;
+      --text: #494b49;
+      --text-light: #474747;
+      --radius: 12px;
+      --btn-radius: 8px;
+      --heading-font: 'Playfair Display', serif;
+      --body-font: 'Inter', sans-serif;
+      --container: 1280px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body-font); background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1,h2,h3,h4 { font-family: var(--heading-font); line-height: 1.2; }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* CONTAINER GLOBAL */
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: #83917e; backdrop-filter: blur(12px); height: 70px; }
+    .nav .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+    .nav-logo { font-family: var(--heading-font); font-size: 1.3rem; font-weight: 700; color: #fff; white-space: nowrap; flex-shrink: 0; display: flex; align-items: center; gap: 0.6rem; }
+    .nav-logo img { height: 64px; width: auto; filter: brightness(0) invert(1); object-fit: contain; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%); }
+    .hero-content { position: relative; z-index: 2; color: #fff; padding: 0 1.5rem; width: 100%; max-width: var(--container); }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--cta); color: var(--cta-text); padding: 0.9rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+    .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* SECTIONS */
+    section { padding: 6rem 0; }
+    section > .container { padding-left: 2rem; padding-right: 2rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag { display: inline-block; color: var(--cta); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-header h2 { font-size: clamp(1.8rem, 4vw, 3rem); color: var(--text); margin-bottom: 1rem; }
+    .section-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+    .bg-alt { background: var(--bg-alt); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text .tag { color: var(--cta); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.75rem; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .stat-box { background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); text-align: center; }
+    .stat-num { font-family: var(--heading-font); font-size: 2rem; font-weight: 700; color: var(--cta); }
+    .stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem; }
+    .about-image { border-radius: calc(var(--radius) * 2); overflow: hidden; }
+    .about-image img { width: 100%; height: 520px; object-fit: cover; object-position: center; aspect-ratio: 3/2; }
+    .btn-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--cta); color: var(--cta-text); padding: 0.85rem 1.75rem; border-radius: var(--btn-radius); font-weight: 700; transition: opacity .2s; margin-top: 1.5rem; }
+    .btn-cta:hover { opacity: 0.9; }
+
+    /* AMENITIES — flex wrap centrado */
+    .amenities-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .amenity-item { text-align: center; width: calc((100% - 5rem) / 6); min-width: 100px; flex-shrink: 0; }
+    .amenity-item:not(.minimal) { background: var(--bg); border: 1px solid #e5e7eb; border-radius: var(--radius); padding: 1.25rem 1rem; transition: box-shadow .2s, border-color .2s; }
+    .amenity-item:not(.minimal):hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-color: var(--cta); }
+    .amenity-item.minimal { background: transparent; border: none; box-shadow: none; padding: 0.5rem; }
+    .amenity-label { font-size: 0.85rem; font-weight: 600; color: var(--text); display: block; }
+
+    /* GALLERY — 6 col dynamic grid, last row centered */
+    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; justify-items: center; }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; width: 100%; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .4s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* LIGHTBOX */
+    .lb-overlay { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; }
+    .lb-overlay.open { display: flex; }
+    .lb-img-wrap { position: relative; max-width: 90vw; max-height: 90vh; display: flex; align-items: center; justify-content: center; }
+    .lb-img-wrap img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; display: block; user-select: none; }
+    .lb-close { position: fixed; top: 1.25rem; right: 1.5rem; background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.75rem; line-height: 1; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; z-index: 2; }
+    .lb-close:hover { background: rgba(255,255,255,0.3); }
+    .lb-arrow { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.5rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; z-index: 2; }
+    .lb-arrow:hover { background: rgba(255,255,255,0.3); }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+    .lb-counter { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.6); font-size: 0.85rem; font-family: var(--body-font); }
+
+    /* REVIEWS CAROUSEL */
+    .reviews-carousel { position: relative; overflow: hidden; }
+    .reviews-track { display: flex; transition: transform 0.5s ease; }
+    .review-card { flex: 0 0 100%; padding: 2.5rem; background: transparent; border: none; border-radius: var(--radius); text-align: center; }
+    .review-stars { display: flex; gap: 2px; margin-bottom: 1rem; justify-content: center; }
+    .review-text { color: var(--text-light); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .review-author { display: flex; align-items: center; gap: 0.75rem; justify-content: center; }
+    .review-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .review-author span { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+    .reviews-nav { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+    .reviews-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); opacity: 0.35; cursor: pointer; transition: all .3s; border: none; padding: 0; }
+    .reviews-dot.active { opacity: 1; background: var(--cta); width: 24px; border-radius: 4px; }
+    /* SPECIALTIES CARDS */
+    .especialidades-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+    .esp-card { flex: 0 1 280px; min-width: 180px; border-radius: var(--radius); overflow: hidden; background: var(--bg-alt); border: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .esp-img-wrap { width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+    .esp-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s; }
+    .esp-card:hover .esp-img-wrap img { transform: scale(1.05); }
+    .esp-body { padding: 1.25rem 1.25rem 1.5rem; text-align: left; }
+    .esp-title { font-family: var(--heading-font); font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .esp-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+    /* INFO BOXES */
+    .info-boxes { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+    .info-box { padding: 1rem 1.5rem; background: var(--bg-alt); border-radius: var(--radius); font-size: 0.9rem; color: var(--text); font-weight: 500; flex: 1; min-width: 150px; }
+    /* OBRAS SOCIALES BAND */
+    .obras-band { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; }
+    .obras-band-title { color: #fff; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; margin-bottom: 2.5rem; position: relative; z-index: 2; max-width: 700px; }
+    .obras-logos { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: center; position: relative; z-index: 2; }
+    .obra-logo-wrap { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center; }
+    .obra-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.85; }
+
+    /* CTA BAND */
+    .cta-band { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; text-align: center; padding: 5rem 0; }
+    .cta-band h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1.05rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    .contact-info p { color: var(--text-light); margin-bottom: 2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .contact-icon { width: 44px; height: 44px; background: var(--bg-alt); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-item-text strong { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.2rem; }
+    .contact-item-text span { font-weight: 600; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 0.75rem; background: #85927d; color: #ffffff; padding: 1rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: opacity .2s; margin-top: 0; }
+    .wa-btn:hover { opacity: 0.9; }
+    .doctoralia-btn { display: inline-flex; align-items: center; gap: 0.75rem; background: #4f6d58; color: #ffffff; padding: 1rem 2rem; border-radius: var(--btn-radius); font-weight: 700; font-size: 1rem; transition: opacity .2s; }
+    .doctoralia-btn:hover { opacity: 0.9; }
+    .contact-btns { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    @media (max-width: 580px) { .contact-btns { flex-direction: column; } }
+    .contact-pre-text { color: var(--text-light); font-size: 1rem; line-height: 1.6; margin-bottom: 0; margin-top: 1.5rem; }
+
+    /* FOOTER */
+    .footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 3rem 0; text-align: center; }
+    .footer-logo { font-family: var(--heading-font); font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+    .footer p { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .footer-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); font-size: 0.85rem; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    /* SOCIAL LINKS */
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--btn-radius); background: #f8f9fa; color: #4f6d58; transition: transform .2s, opacity .2s; border: 1px solid #e5e7eb; }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.85; }
+
+    /* WA FLOAT */
+    .wa-float { position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 9999; width: 58px; height: 58px; background:transparent;box-shadow:none;color:#87937c; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: transform .2s; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .amenity-item { width: calc((100% - 2rem) / 3); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      section { padding: 4rem 0; }
+      .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+    @media (max-width: 580px) {
+      .amenity-item { width: calc((100% - 1rem) / 2); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="https://wa.me/5493546431318?text=Hola!%20Consulto%20sobre%20Der%20Wandel%20." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#87937c"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-logo">
+        <img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/c7030ef96_LOG.png" alt=" ">
+        <span> </span>
+      </div>
+      <div class="nav-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+    
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/08bd9c1a0_131529469_5394355480589921_3123034929054506303_n.webp" alt="Der Wandel "></div>
+    <div class="hero-overlay"></div>
+    <div id="hero-content" class="hero-content">
+      
+      <h1 style="font-size:58px;text-align:center;font-weight:700;color:#ffffff;line-height:1.15;margin-bottom:42px;">Der Wandel </h1>
+      <p style="font-size:18px;text-align:center;font-weight:400;color:rgba(255,255,255,0.85);line-height:1.6;max-width:650px;margin-left:auto;margin-right:auto;margin-bottom:45px;;margin-bottom:2.5rem;">Naturaleza, confort y descanso en Villa General Belgrano.<br><br>Un espacio pensado para disfrutar las sierras con privacidad y comodidad.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5493546431318?text=Hola!%20Consulto%20sobre%20Der%20Wandel%20." target="_blank" class="btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Planificar mi estadía</a>
+      </div>
+    </div>
+    <div class="scroll-indicator"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg></div>
+  </section>
+
+  
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="tag">CONOCENOS</span>
+          <h2 style="font-size:36px;text-align:left;font-weight:700;color:#2d3748;line-height:1.2;margin-bottom:20px;"> </h2>
+          <p style="font-size:16px;text-align:left;font-weight:400;color:#718096;line-height:1.8;margin-bottom:25px;">Der Wandel es un complejo de casas ubicado en una zona tranquila de Villa General Belgrano, a pocos minutos del centro. Rodeado de naturaleza y con vistas abiertas al jardín y las sierras, ofrece el equilibrio ideal entre descanso y cercanía a los principales atractivos de la localidad.<br><br>Cada unidad está completamente equipada y diseñada para brindar una estadía cómoda y funcional, ya sea en pareja, en familia o con amigos.<br><br>La combinación de espacios amplios, entorno natural y servicios completos convierte a Der Wandel en una excelente opción para quienes buscan desconectar y disfrutar del aire serrano.</p>
+          
+          <a href="https://wa.me/5493546431318?text=Hola!%20Consulto%20sobre%20Der%20Wandel%20." target="_blank" class="btn-cta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Consultar disponibilidad</a>
+        </div>
+        <div class="about-image"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a95c882c3_20210827_161941.webp" alt="Der Wandel "></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+  <!-- SERVICIOS -->
+  <section id="servicios" class="bg-alt">
+    <div class="container">
+      <div class="section-header"><span class="section-tag"> </span><h2>Nuestros Servicios</h2><p>Todo lo necesario para tu estadía</p></div>
+      <div class="amenities-grid"><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="13"/><path d="M3 9V6a2 2 0 012-2h14a2 2 0 012 2v3M9 22V12h6v10"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Casas totalmente equipadas</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-5 12h10a7 7 0 00-5-12z"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;"> Cocina completa</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Zona de comedor</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;"> WiFi  </span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">TV con cable</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Piscina al aire libre</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Terraza solárium</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22V12M12 12C12 7 7 4 3 6c2 3 5 5 9 6zM12 12c0-5 5-8 9-6-2 3-5 5-9 6z"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;"> Parque y jardín</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;"> Zona de picnic</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 010 6H9"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Parking privado</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;">Desayuno</span></div><div class="amenity-item minimal"><span style="color:#546e57;display:block;text-align:center;margin-bottom:8px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="amenity-label" style="font-size:14px;text-align:center;font-weight:600;color:#2d3748;line-height:1.4;margin-bottom:25px;"> Traslado al Aeropuerto</span></div></div>
+    </div>
+  </section>
+
+  <section id="parallax-0" style="position:relative;height:45vh;background-image:url('https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/2b467de95_arquitectura-centroeuropea-02.jpg');background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.4);"></div>
+  <div style="position:relative;z-index:2;font-size:20px;color:#ffffff;text-align:center;font-weight:600;max-width:700px;margin:0 auto;padding:0 1.5rem;">Celebrá como nunca y descansá como siempre soñaste.</div>
+</section>
+
+  
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header"><span class="section-tag"> </span><h2> Galería</h2></div>
+      <div class="gallery-grid"><div class="gallery-item" onclick="lbOpen(0)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/08bd9c1a0_131529469_5394355480589921_3123034929054506303_n.webp" alt="Der Wandel  foto 1" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(1)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a95c882c3_20210827_161941.webp" alt="Der Wandel  foto 2" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(2)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/9eae16a37_2021-09-03.webp" alt="Der Wandel  foto 3" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(3)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4ffea4006_20210827_162037.webp" alt="Der Wandel  foto 4" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(4)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/94a1db693_20210827_165659.webp" alt="Der Wandel  foto 5" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(5)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/01505aafa_20210827_165905.webp" alt="Der Wandel  foto 6" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(6)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4e53675f9_131661263_5394356513923151_7024359059505211738_n.webp" alt="Der Wandel  foto 7" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(7)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a175ef62c_131673811_5394355177256618_3663699028482558192_n.webp" alt="Der Wandel  foto 8" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(8)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/62e38fd3d_338332239.jpg" alt="Der Wandel  foto 9" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(9)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a4d663075_338661575.jpg" alt="Der Wandel  foto 10" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(10)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/52104c6a3_338659119.jpg" alt="Der Wandel  foto 11" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(11)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/537a0941d_338661579.jpg" alt="Der Wandel  foto 12" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(12)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6f3c8e644_522754786.jpg" alt="Der Wandel  foto 13" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(13)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/0967be6c9_522754848.jpg" alt="Der Wandel  foto 14" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(14)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/bba633643_IMG_20210616_102156892.webp" alt="Der Wandel  foto 15" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(15)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4936d2a5c_IMG_20210616_081607160.webp" alt="Der Wandel  foto 16" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(16)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/13a5b45c4_IMG_20210616_100147865.webp" alt="Der Wandel  foto 17" loading="lazy"></div><div class="gallery-item" onclick="lbOpen(17)"><img src="https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6b7192b17_IMG_20210616_100021590.webp" alt="Der Wandel  foto 18" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  
+
+
+
+  
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">Viví Villa General Belgrano con la tranquilidad que buscás.</span><h2> </h2><p>Consultanos disponibilidad y empezá a planificar tu próxima escapada serrana.</p></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-item-text"><strong>Dirección</strong><span>Río Nilo 643</span><span style="display:block;color:var(--text-light);font-size:0.9em;margin-top:0.1rem;">Villa Gral. Belgrano, Córdoba</span></div></div>
+          
+          
+          <p class="contact-pre-text">Tu descanso en las sierras empieza con un mensaje</p>
+          <div class="contact-btns">
+            
+            <a href="https://wa.me/5493546431318?text=Hola!%20Consulto%20sobre%20Der%20Wandel%20." target="_blank" rel="noopener" class="wa-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Reservar por WhatsApp</a>
+          </div>
+          
+          <div class="social-links">
+            <a href="https://www.instagram.com/derwandelvgb/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            
+          </div>
+        </div>
+        <div><iframe src="https://maps.google.com/maps?q=R%C3%ADo%20Nilo%20643%20Villa%20Gral.%20Belgrano%20Argentina&output=embed" width="100%" height="380" style="border:0;border-radius:12px;display:block;" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lb-overlay" id="lb" onclick="lbBgClose(event)">
+    <button class="lb-close" onclick="lbClose()" aria-label="Cerrar">✕</button>
+    <button class="lb-arrow lb-prev" onclick="lbNav(-1,event)" aria-label="Anterior">&#8249;</button>
+    <div class="lb-img-wrap"><img id="lb-img" src="" alt=""></div>
+    <button class="lb-arrow lb-next" onclick="lbNav(1,event)" aria-label="Siguiente">&#8250;</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+  <script>
+    (function(){
+      var imgs=["https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/08bd9c1a0_131529469_5394355480589921_3123034929054506303_n.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a95c882c3_20210827_161941.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/9eae16a37_2021-09-03.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4ffea4006_20210827_162037.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/94a1db693_20210827_165659.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/01505aafa_20210827_165905.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4e53675f9_131661263_5394356513923151_7024359059505211738_n.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a175ef62c_131673811_5394355177256618_3663699028482558192_n.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/62e38fd3d_338332239.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/a4d663075_338661575.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/52104c6a3_338659119.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/537a0941d_338661579.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6f3c8e644_522754786.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/0967be6c9_522754848.jpg","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/bba633643_IMG_20210616_102156892.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/4936d2a5c_IMG_20210616_081607160.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/13a5b45c4_IMG_20210616_100147865.webp","https://base44.app/api/apps/69986abb63cbf5c410122eef/files/public/69986abb63cbf5c410122eef/6b7192b17_IMG_20210616_100021590.webp"], cur=0, el=document.getElementById('lb'), img=document.getElementById('lb-img'), counter=document.getElementById('lb-counter');
+      function show(n){ cur=(n+imgs.length)%imgs.length; img.src=imgs[cur]; counter.textContent=(cur+1)+' / '+imgs.length; }
+      window.lbOpen=function(i){ show(i); el.classList.add('open'); document.body.style.overflow='hidden'; };
+      window.lbClose=function(){ el.classList.remove('open'); document.body.style.overflow=''; };
+      window.lbNav=function(d,e){ e&&e.stopPropagation(); show(cur+d); };
+      window.lbBgClose=function(e){ if(e.target===el) lbClose(); };
+      document.addEventListener('keydown',function(e){ if(!el.classList.contains('open')) return; if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='Escape') lbClose(); });
+      // Swipe support
+      var sx=0;
+      el.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+      el.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50){ show(cur+(dx<0?1:-1)); } },{passive:true});
+    })();
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">Der Wandel </div>
+      <p>Río Nilo 643 · Villa Gral. Belgrano · Córdoba</p>
+      <div class="footer-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/5493546431318?text=Hola!%20Consulto%20sobre%20Der%20Wandel%20." target="_blank">WhatsApp</a>
+      </div>
+      <p class="footer-copy">© 2026 Der Wandel . Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
